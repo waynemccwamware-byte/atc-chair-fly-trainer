@@ -455,6 +455,10 @@
     border-radius:12px; background:var(--bg-panel); box-shadow:0 0 0 1px var(--bezel), 0 10px 30px rgba(0,0,0,.4); }
   .tap-start .ts-t{ font:600 20px 'IBM Plex Sans', sans-serif; color:var(--amber); }
   .tap-start .ts-s{ margin-top:8px; font-size:13px; line-height:1.45; color:var(--text-muted); }
+
+  /* ==== App Conventions §3d (01-Dec-2026): mixed-case labels ==== */
+  .vset .vrow > span:first-child, .vset .vslider > span:first-child{ font-size:11px; text-transform:none; letter-spacing:0; }
+  /* ==== end §3d ==== */
 </style>
 <!-- GGP-FOOTER-CSS START v1.16 · 25-Nov-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
 <script>
@@ -621,7 +625,7 @@
 <div class="layout">
     <div class="title-row">
       <h1>ATC Chair-Fly Trainer</h1>
-      <span class="ver mono">v3.24</span>
+      <span class="ver mono">v3.25</span>
     </div>
 
     <svg class="lsrb-graphic" viewBox="0 0 340 100" role="img" aria-label="Diagram: scrambled words Listen, Write, Read Back, Set above the correct sequence Listen, Set, Read Back">
@@ -646,20 +650,20 @@
 
     <div class="purpose-line"><span class="purpose-label">Purpose of this app:</span>&nbsp; Develop the habit/instinct to Listen and Set… then Read Back.</div>
     <ul class="purpose-list">
-      <li><strong>LISTEN:</strong> you hear your call sign… and a word: turn, or climb, or contact… so</li>
-      <li><strong>SET:</strong> your right hand needs to be on the move to the correct knob in the panel, ready to dial in the instruction (tap the knob, then dial it in with the knob or on the PFD), then</li>
-      <li><strong>READ BACK:</strong> what you Set</li>
+      <li><strong>Listen:</strong> you hear your call sign… and a word: turn, or climb, or contact… so</li>
+      <li><strong>Set:</strong> your right hand needs to be on the move to the correct knob in the panel, ready to dial in the instruction (tap the knob, then dial it in with the knob or on the PFD), then</li>
+      <li><strong>Read Back:</strong> what you Set</li>
     </ul>
 
     <div class="callsign-row">
       <div>
-        <label for="callsign">CALLSIGN</label>
+        <label for="callsign">Callsign</label>
         <input id="callsign" type="text" value="N123AB" maxlength="8" autocomplete="off" spellcheck="false">
       </div>
       <div class="stats">
-        <span id="count">INSTRUCTIONS 0</span>
-        <span id="correctCount">KNOB ON-TIME 0</span>
-        <span id="setCount">SET CORRECT 0</span>
+        <span id="count">Instructions 0</span>
+        <span id="correctCount">Knob on time 0</span>
+        <span id="setCount">Set correct 0</span>
       </div>
     </div>
 
@@ -849,23 +853,23 @@
             Show captions
           </label>
           <div class="field">
-            <span><span class="label-green">DING</span> WITHIN (s)</span>
+            <span><span class="label-green">Ding</span> within (s)</span>
             <input type="number" id="dingThreshold" min="0.5" max="10" step="0.5" value="3">
           </div>
           <div class="field">
-            <span><span class="label-red">BUZZER</span> AFTER (s)</span>
+            <span><span class="label-red">Buzzer</span> after (s)</span>
             <input type="number" id="buzzerThreshold" min="1" max="15" step="0.5" value="5">
           </div>
           <label class="toggle">
             <input type="checkbox" id="setEnable" checked>
-            Enable SET step
+            Enable Set step
           </label>
           <label class="toggle" id="rbLabel">
             <input type="checkbox" id="rbEnable">
-            <span id="rbLabelText">Enable READ BACK</span>
+            <span id="rbLabelText">Enable Read Back</span>
           </label>
           <div class="field">
-            <span>SET WITHIN (s)</span>
+            <span>Set within (s)</span>
             <input type="number" id="setThreshold" min="3" max="30" step="1" value="10">
           </div>
           <label class="toggle">
@@ -873,7 +877,7 @@
             Continuous
           </label>
           <div class="field">
-            <span>DELAY (s)</span>
+            <span>Delay (s)</span>
             <input type="number" id="continuousDelay" min="0" max="15" step="0.5" value="3">
           </div>
         </div>
@@ -1462,7 +1466,7 @@
     if (rbEnable.checked && !rbAttempted) deferredResult = ok;   // shown after the pilot's PTT readback
     else showResult(ok);
     if (holdKeypad) pfdHint.textContent = 'Set — read it back. ENT puts it in standby.';
-    else if (knobOnly) pfdHint.textContent = 'SET step off — the PFD was set for you.';
+    else if (knobOnly) pfdHint.textContent = 'Set step off — the PFD was set for you.';
     else pfdHint.textContent = ok ? 'Set correctly.' : 'Not set in time — correct value shown.';
     if (knob === 'com') pendingFlip = true;   // standby → active when the next instruction is requested
     // Continuous: with READ BACK on, wait for the readback (finishReadback starts the delay);
@@ -1476,7 +1480,7 @@
     applyTarget();   // snap to the exact value
     render();
     setCount += 1;
-    setCountEl.textContent = `SET CORRECT ${setCount}`;
+    setCountEl.textContent = `Set correct ${setCount}`;
     safe(playSetChime);
     flashPfd(current.knob, true);
     finish(true);
@@ -1519,7 +1523,7 @@
     const knobEl = knobEls[knobType];
     if (!reachMissed && elapsed <= dingThresh){
       correctCount += 1;
-      correctCountEl.textContent = `KNOB ON-TIME ${correctCount}`;
+      correctCountEl.textContent = `Knob on time ${correctCount}`;
       safe(() => { playDing(); flashKnob(knobEl, 'success'); });
     } else {
       safe(() => flashKnob(knobEl, 'neutral'));
@@ -1741,7 +1745,7 @@
       const f = parseKeypad(kpBuf);
       if (f && f.mhz === current.target.mhz){
         setCount += 1;
-        setCountEl.textContent = `SET CORRECT ${setCount}`;
+        setCountEl.textContent = `Set correct ${setCount}`;
         safe(playSetChime);
         finish(true, false, true);
       }
@@ -1992,7 +1996,7 @@
     const callsign = callsignInput.value.trim() || 'N123AB';
     current = buildInstruction(callsign);
     count += 1;
-    countEl.textContent = `INSTRUCTIONS ${count}`;
+    countEl.textContent = `Instructions ${count}`;
 
     if (captionsToggle.checked){
       readoutEl.textContent = current.display;
@@ -2373,7 +2377,7 @@
   const rbEnable = $('rbEnable'), pttBtn = $('pttBtn'), rbResult = $('rbResult'), hintLine = $('hintLine');
   if (!SR){
     rbEnable.checked = false; rbEnable.disabled = true;
-    $('rbLabelText').textContent = 'Enable READ BACK (not available in this browser)';
+    $('rbLabelText').textContent = 'Enable Read Back (not available in this browser)';
   }
   function syncRb(){
     pttBtn.hidden = !rbEnable.checked;
@@ -2629,7 +2633,7 @@
     if (phase === 'idle' || phase === 'done')
       pfdHint.textContent = setEnable.checked
         ? 'After an instruction: tap the correct knob, then dial it in.'
-        : 'SET step off — just reach for the right knob; the PFD follows.';
+        : 'Set step off — just reach for the right knob; the PFD follows.';
   }
   setEnable.addEventListener('change', syncSetEnable);
   continuousToggle.addEventListener('change', () => {
