@@ -459,6 +459,20 @@
   /* ==== App Conventions §3d (01-Dec-2026): mixed-case labels ==== */
   .vset .vrow > span:first-child, .vset .vslider > span:first-child{ font-size:11px; text-transform:none; letter-spacing:0; }
   /* ==== end §3d ==== */
+
+  /* v3.28 (02-Dec-2026): §3d title spacing and type scale, like the other apps; the Listen → Set → Read Back
+     graphic now follows the purpose text; the PFD panel grows a little and the cluster centers in the 1,100 px column */
+  .title-row{ margin-bottom:2px; }
+  .title-row h1{ font-size:19px; }
+  .purpose-line{ margin:4px 4px 6px; line-height:1.45; }
+  .purpose-list{ font-size:12px; margin-bottom:10px; }
+  .lsrb-graphic{ margin:0 4px 12px; }
+  .callsign-row label{ font-size:11.5px; letter-spacing:0; }
+  .duo{ justify-content:center; }
+  .panel{ flex:1 1 420px; max-width:540px; }
+  .panel.settings-card{ max-width:none; }
+  @media (max-width:760px){ .panel{ max-width:none; } }
+  @media (orientation:landscape) and (max-height:520px){ .panel{ flex:0 0 240px; max-width:240px; } }
 </style>
 <!-- GGP-FOOTER-CSS START v1.17 · 02-Dec-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
 <script>
@@ -629,8 +643,15 @@
     <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" aria-label="GeezerGeek Pilot apps"></nav></div>
     <div class="title-row">
       <h1>ATC Chair-Fly Trainer</h1>
-      <span class="ver mono">v3.27</span>
+      <span class="ver mono">v3.28</span>
     </div>
+
+    <div class="purpose-line"><span class="purpose-label">Purpose:</span> Develop the habit/instinct to Listen and Set… then Read Back.</div>
+    <ul class="purpose-list">
+      <li><strong>Listen:</strong> you hear your call sign… and a word: turn, or climb, or contact… so</li>
+      <li><strong>Set:</strong> your right hand needs to be on the move to the correct knob in the panel, ready to dial in the instruction (tap the knob, then dial it in with the knob or on the PFD), then</li>
+      <li><strong>Read Back:</strong> what you Set</li>
+    </ul>
 
     <svg class="lsrb-graphic" viewBox="0 0 340 100" role="img" aria-label="Diagram: scrambled words Listen, Write, Read Back, Set above the correct sequence Listen, Set, Read Back">
       <rect x="4"   y="6" width="76" height="32" rx="5" fill="var(--bezel)" stroke="var(--bezel-hi)"/>
@@ -651,13 +672,6 @@
       <rect x="228" y="60" width="108" height="34" rx="5" fill="var(--bezel-hi)" stroke="var(--amber)" stroke-width="1.5"/>
       <text x="282" y="82" font-family="sans-serif" font-weight="700" font-size="13" fill="var(--amber)" text-anchor="middle">Read Back</text>
     </svg>
-
-    <div class="purpose-line"><span class="purpose-label">Purpose of this app:</span>&nbsp; Develop the habit/instinct to Listen and Set… then Read Back.</div>
-    <ul class="purpose-list">
-      <li><strong>Listen:</strong> you hear your call sign… and a word: turn, or climb, or contact… so</li>
-      <li><strong>Set:</strong> your right hand needs to be on the move to the correct knob in the panel, ready to dial in the instruction (tap the knob, then dial it in with the knob or on the PFD), then</li>
-      <li><strong>Read Back:</strong> what you Set</li>
-    </ul>
 
     <div class="callsign-row">
       <div>
