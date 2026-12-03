@@ -460,7 +460,7 @@
   .vset .vrow > span:first-child, .vset .vslider > span:first-child{ font-size:11px; text-transform:none; letter-spacing:0; }
   /* ==== end §3d ==== */
 
-  /* v3.28 (02-Dec-2026): §3d title spacing and type scale, like the other apps; the Listen → Set → Read Back
+  /* v3.29 (02-Dec-2026): §3d title spacing and type scale, like the other apps; the Listen → Set → Read Back
      graphic now follows the purpose text; the PFD panel grows a little and the cluster centers in the 1,100 px column */
   .title-row{ margin-bottom:2px; }
   .title-row h1{ font-size:19px; }
@@ -471,6 +471,9 @@
   .duo{ justify-content:center; }
   .panel{ flex:1 1 420px; max-width:540px; }
   .panel.settings-card{ max-width:none; }
+  body{ padding-top:6px; }   /* §3d: 6 px above the nav row on wide screens */
+  @media screen and (max-width:560px){ body{ padding-top:20px; } }   /* phones: clear of the iPhone status-bar fade */
+  @media (orientation:landscape) and (max-height:520px){ body{ padding-top:6px; } }
   @media (max-width:760px){ .panel{ max-width:none; } }
   @media (orientation:landscape) and (max-height:520px){ .panel{ flex:0 0 240px; max-width:240px; } }
 </style>
