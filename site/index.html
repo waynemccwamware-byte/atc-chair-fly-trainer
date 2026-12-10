@@ -477,7 +477,7 @@
   @media (max-width:760px){ .panel{ max-width:none; } }
   @media (orientation:landscape) and (max-height:520px){ .panel{ flex:0 0 240px; max-width:240px; } }
 </style>
-<!-- GGP-FOOTER-CSS START v1.18 · 04-Dec-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
+<!-- GGP-FOOTER-CSS START v1.19 · 10-Dec-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
 <script>
 (function () {
   if (window.ggpLang) return;
@@ -953,7 +953,7 @@
 
 </div>
 
-<!-- GGP-FOOTER START v1.18 · 04-Dec-2026 · shared footer, App Conventions §5a · master: Control Panel repo tools/ggp-footer -->
+<!-- GGP-FOOTER START v1.19 · 10-Dec-2026 · shared footer, App Conventions §5a · master: Control Panel repo tools/ggp-footer -->
 <footer class="ggp-footer" data-ggp-app="ATC Chair-Fly Trainer">
   <div class="ggp-back"><a href="https://geezer-geek-pilot-control-panel.netlify.app/" data-es="&larr; Volver a las apps de GeezerGeek Pilot">&larr; Back to GeezerGeek Pilot Apps</a></div>
   <div class="ggp-extra"><a href="https://docs.google.com/document/d/1DKgs6nKMK6VDG0y59rxrQ6QCxwCi_waNuai61etXfFM/preview" target="_blank" rel="noopener">Write-up on Simple Chair-Flying Exercise for Listen, Set, Read Back</a></div>
@@ -2784,7 +2784,7 @@ fetch('https://tally.yuki.sh/counters/wamware/atc-chair-fly-trainer', { method: 
 </script>
 
 
-<!-- GGP-FOOTER-JS START v1.18 · 04-Dec-2026 · shared footer script, App Conventions §6a/§6b · master: Control Panel repo tools/ggp-footer -->
+<!-- GGP-FOOTER-JS START v1.19 · 10-Dec-2026 · shared footer script, App Conventions §6a/§6b · master: Control Panel repo tools/ggp-footer -->
 <script>
 (() => {
   if (window.__ggpFooter) return;
@@ -2811,7 +2811,8 @@ fetch('https://tally.yuki.sh/counters/wamware/atc-chair-fly-trainer', { method: 
     if (!btn) return;
     ev.preventDefault();
     if (navigator.share) {
-      try { await navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL }); return; }
+      // v1.19: share sheet gets only title + link, so the message is just the preview card (Wayne, 10-Dec-2026); SHARE_TEXT stays for the email fallback
+      try { await navigator.share({ title: SHARE_TITLE, url: SHARE_URL }); return; }
       catch (err) { if (err && err.name === 'AbortError') return; /* else fall through */ }
     }
     try {
